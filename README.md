@@ -27,10 +27,11 @@ Un navegador no puede usar MQTT por TCP directamente, así que `panel_t300.py` h
 |---|---|
 | `Abrir Panel T300 sin ADB.bat` | Arranca el panel con doble clic (Windows). |
 | `panel_t300.py` | Puente MQTT ↔ navegador. |
-| `Panel T300 sin ADB.html` | Interfaz del panel. |
+| `Panel T300 sin ADB.html` | Pantallas del panel y mapa (no se abre directamente: lo abre el `.bat`). |
 | `robot_de_mentira.py` | Robot T300 simulado para hacer pruebas. |
 | `mosquitto_clase.conf` | Ejemplo de configuración de un broker Mosquitto propio. |
-| `Panel T300 - especificaciones.pdf` | Documentación completa del programa. |
+| `Panel T300 - especificaciones_irene_soto.pdf` | Documentación completa del programa. |
+| `Panel T300 - spec-driven_irene_soto.pdf` | Especificación previa (requisitos), resumida. |
 
 ## Requisitos
 
@@ -40,10 +41,18 @@ Un navegador no puede usar MQTT por TCP directamente, así que `panel_t300.py` h
 
 ## Puesta en marcha
 
-1. En el robot, cargar el mapa **MapaEquipo04** y dejar delante la pantalla **VDA5050**.
-2. Doble clic en **`Abrir Panel T300 sin ADB.bat`** (no cerrar la ventana negra).
-3. Comprobar arriba **Broker: conectado** y **Robot: en línea**.
-4. Para mandar órdenes: en **Dar órdenes al robot**, elegir el destino y pulsar **Enviar ➜**.
+**Dónde se arranca:** en tu ordenador, no en GitHub.
+
+1. **Descargar** el proyecto: en esta página, botón verde **Code → Download ZIP**.
+2. **Descomprimir** el ZIP en una carpeta (por ejemplo, en el Escritorio). Los archivos tienen que estar todos juntos en la misma carpeta.
+3. En el robot, cargar el mapa **MapaEquipo04** y dejar delante la pantalla **VDA5050**.
+4. En esa carpeta, hacer **doble clic en `Abrir Panel T300 sin ADB.bat`**. Se abre una ventana negra (no cerrarla mientras se usa el panel) y el panel aparece solo en el navegador, en `http://localhost:8050`.
+5. Comprobar arriba **Broker: conectado** y **Robot: en línea**.
+6. Para mandar órdenes: en **Dar órdenes al robot**, elegir el destino y pulsar **Enviar ➜**.
+
+Para cerrar el panel, cerrar la ventana negra.
+
+> **Importante:** el archivo `Panel T300 sin ADB.html` no se puede ver aquí en GitHub ni funciona abriéndolo con doble clic. Hay que arrancarlo siempre con `Abrir Panel T300 sin ADB.bat`, que lanza `panel_t300.py` y abre el panel en el navegador.
 
 Para usar otro broker: botón **Conexión** del panel, o editar la IP en el `.bat`.
 
