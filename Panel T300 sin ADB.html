@@ -270,6 +270,46 @@ main{gap:14px;padding-top:12px}
 .mando2 .ayuda{font-size:11px;margin-top:6px;line-height:1.35}
 .mando2 .mas{margin-top:8px;padding-top:6px}
 .mando2 .mas>summary{font-size:12px}
+
+/* --- v12: mapa 1/3, batería en cabecera, botones de elevador y ruedas --- */
+main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.colR{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start;align-items:start}
+.colR>.card{margin:0}
+.mapcard h2{flex-wrap:wrap;row-gap:6px}
+.mapwrap{height:clamp(300px,calc(100vh - 318px),560px)}
+.maphud{top:auto;bottom:8px;left:8px;gap:4px}.maphud .hud{padding:3px 7px;font-size:11px}
+.maptools{top:8px;right:8px;left:8px;flex-wrap:wrap;justify-content:flex-end;gap:4px}.maptools .btn{padding:3px 8px;font-size:11px}
+.legend{font-size:11px;gap:4px 10px}
+.batpill{gap:6px;padding-left:9px;padding-right:10px}.batpill .bico{color:var(--mut);display:block}.batpill b{font-size:12.5px}
+#hChg{color:#fbbf24;font-size:13px;margin-left:-2px}
+.hw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.hw .btn{padding:5px 4px;font-size:11px;line-height:1.2;white-space:normal;font-weight:600}
+.hw1{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.55);color:#bae6fd}
+.hw2{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.55);color:#ddd6fe}
+.hw3{background:rgba(251,191,36,.13);border-color:rgba(251,191,36,.55);color:#fde68a}
+.hw4{background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.55);color:#a7f3d0}
+@media (max-width:1100px){main{grid-template-columns:1fr}.colR{grid-template-columns:1fr}}
+
+/* --- v13: la pestaña Panel ocupa exactamente la pantalla, sin scroll --- */
+@media (min-width:1101px){
+ body.pmain{overflow:hidden}
+ body.pmain main{height:calc(100vh - var(--mt,70px));grid-template-rows:auto minmax(0,1fr);padding-bottom:12px;overflow:hidden}
+ body.pmain .colL{min-height:0}
+ body.pmain .mapcard{flex:1;min-height:0}
+ body.pmain .mapwrap{flex:1 1 auto;height:auto;min-height:160px}
+ body.pmain .colR{min-height:0;overflow:auto}
+}
+html,body{overflow-x:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%}
+
+/* --- v14: mensajes en el hueco de abajo --- */
+.msgarea{grid-column:1/-1;display:flex;flex-direction:column;gap:10px}
+.manbox{display:flex;gap:10px;align-items:flex-start;background:#2a1d08;border:1px solid rgba(251,191,36,.8);border-radius:12px;padding:10px 14px;color:#f5e9c8;font-size:12.5px;line-height:1.4}
+.manbox .mi{font-size:20px;line-height:1}.manbox b{display:block;color:#fde68a;font-size:13.5px;margin-bottom:2px}
+.flot.dock{position:static;width:auto;max-width:none}
+.manbox.pulse{animation:mpulse .9s ease 2}@keyframes mpulse{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}50%{box-shadow:0 0 0 6px rgba(251,191,36,.35)}}
+.flot.dock .flot-in:after{display:none}
+.toast.dock{position:static;transform:none;left:auto;bottom:auto;box-shadow:none;align-self:stretch}
 </style>
 </head>
 <body>
@@ -278,6 +318,7 @@ main{gap:14px;padding-top:12px}
     <div>Panel T300<small>VDA5050 · Pudu</small></div></div>
   <span class="pill hideS mono" id="robotId">VDA/V2.0.0/T300/001</span>
   <span class="grow"></span>
+  <span class="pill batpill" id="pBat" title="Batería del robot"><svg class="bico" viewBox="0 0 26 14" width="24" height="13"><rect x="1" y="1" width="21" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="22.5" y="4.5" width="2.5" height="5" rx="1" fill="currentColor"/><rect id="bFill" x="3" y="3" width="0" height="8" rx="1" fill="#34d399"/></svg><b id="hBat">—</b><span id="hChg" hidden title="Cargando">⚡</span></span>
   <span class="pill" id="pBroker"><span class="dot"></span><span>Broker: sin conectar</span></span>
   <span class="pill" id="pRobot"><span class="dot"></span><span>Robot: sin datos</span></span>
   <span id="pAge" hidden><b id="age">—</b></span>
@@ -289,7 +330,7 @@ main{gap:14px;padding-top:12px}
 <main>
   <nav class="tabs" role="tablist" aria-label="Secciones del panel"><button class="tab on" data-tab="tabMain" role="tab" aria-selected="true">Panel</button><button class="tab" data-tab="tabAdv" role="tab" aria-selected="false">Avanzado <span class="tabn" id="advN" hidden></span></button></nav>
   <div id="tabMain" class="tabwrap">
-  <div class="col">
+  <div class="col colL">
   <section class="card mapcard">
     <h2>Mapa del aula <span class="mono" style="text-transform:none;letter-spacing:0" id="mapId">0#0#MapaEquipo04</span><span class="grow"></span><span class="chips"><span class="tile chip" id="tMode"><span class="l">Modo</span><span class="v">—</span></span><span class="tile chip" id="tDrive"><span class="l">Movimiento</span><span class="v">—</span></span></span></h2>
     <div class="mapwrap">
@@ -309,14 +350,14 @@ main{gap:14px;padding-top:12px}
   </section>
   </div>
 
-  <div class="col">
-    <section class="card batcard">
+  <div class="col colR">
+    <section class="card batcard" hidden>
       <div class="bat">
         <div class="ring"><svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="50" fill="none" stroke="#1e2a44" stroke-width="11"/><circle id="batArc" cx="59" cy="59" r="50" fill="none" stroke="#34d399" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
           <div class="v"><div><b id="batPct">—</b><br><span id="batSub">sin datos</span></div></div></div>
         <dl class="kv" style="flex:1;max-width:220px">
           <dt>Cargando</dt><dd id="batChg">—</dd>
-          <dt>Tensión</dt><dd id="batV">—</dd>
+          <dt hidden>Tensión</dt><dd id="batV" hidden>—</dd>
           <dt hidden>Salud</dt><dd id="batH" hidden>—</dd>
           <dt hidden>Autonomía</dt><dd id="batR" hidden>—</dd>
         </dl>
@@ -332,13 +373,15 @@ main{gap:14px;padding-top:12px}
         <button class="btn" data-ia="stopPause">▶ Reanudar</button>
         <button class="btn danger" data-ia="cancelOrder">✕ Cancelar</button>
       </div>
-      <div class="mut ayuda">También puedes hacer clic en un punto del mapa. Para varios puntos seguidos, usa <b>Misión</b> (aquí debajo).</div>
-      <details class="mas"><summary>Más opciones (elevador, ruedas, formato…)</summary>
+      <div class="mut ayuda">También puedes hacer clic en un punto del mapa. Para varios puntos seguidos, usa <b>Misión</b>.</div>
+      <div class="hw">
+        <button class="btn hw1" data-ia="pick">⤒ Subir elevador</button>
+        <button class="btn hw2" data-ia="drop">⤓ Bajar elevador</button>
+        <button class="btn hw3" data-ia="lockWheel">🔒 Bloquear ruedas</button>
+        <button class="btn hw4" data-ia="unlockWheel">🔓 Desbloquear ruedas</button>
+      </div>
+      <details class="mas" hidden><summary>Más opciones</summary>
         <div class="ctl" style="margin-top:10px">
-          <button class="btn" data-ia="pick">⤒ Subir elevador</button>
-          <button class="btn" data-ia="drop">⤓ Bajar elevador</button>
-          <button class="btn" data-ia="lockWheel">🔒 Bloquear ruedas</button>
-          <button class="btn" data-ia="unlockWheel">🔓 Desbloquear ruedas</button>
           <button class="btn" data-ia="factsheetRequest" data-safe="1" style="grid-column:1/-1">ⓘ Pedir ficha técnica</button>
         </div>
         <div class="goto" style="margin-top:10px"><label for="selStart" style="align-self:center;white-space:nowrap;font-size:13px">El robot está ahora en:</label><select id="selStart" aria-label="Punto donde está el robot" style="flex:1"><option value="">Automático (según los datos del robot)</option></select></div>
@@ -370,6 +413,9 @@ main{gap:14px;padding-top:12px}
         <div class="tile" id="tEstop" title="El T300 de Pudu informa siempre MANUAL; no indica si la seta está pulsada"><div class="l">eStop</div><div class="v">—</div></div>
       </div>
     </section>
+    <div class="msgarea" id="msgArea" aria-live="polite">
+      <div class="manbox" id="manBox" hidden><span class="mi">✋</span><div><b id="manT">El robot está en modo manual</b><div id="manD">No acepta órdenes de movimiento. Ponlo en Automático (pantalla VDA5050 delante, fuera del cargador).</div></div></div>
+    </div>
   </div>
 
 
@@ -503,7 +549,7 @@ const topic=n=>`${base()}/${cfg.fmt==="pudu"?"robot/":""}${n}`;
 
 /* ---------------- estado ---------------- */
 const S={lift:null,wheels:null,doneActs:new Set(),state:null,vis:null,conn:null,fs:null,last:0,pose:null,vel:null,trail:[],raw:{},count:{},order:null,errorsSeen:new Set()};
-let client=null,demo=null,headerId=1;const mine=new Set();
+let client=null,demo=null,headerId=Math.floor(Date.now()/1000)%1000000000;const mine=new Set();
 
 /* ---------------- textos ---------------- */
 const ERR={"90004":"El punto final del tramo no coincide con el nodo","90005":"El último nodo no coincide con el de la orden","90006":"Llega una orden nueva pero ya hay una en marcha","90007":"La orden no tiene nodos o tramos","90008":"orderUpdateId menor que el anterior: se ignora","90009":"orderUpdateId igual que el anterior: se ignora","90011":"El nodo base nuevo es incorrecto","90012":"Las coordenadas del punto no están en el mapa","90013":"La orden contiene acciones incorrectas","90014":"El robot no admite esta acción","90015":"Acción repetida","90016":"No se puede hacer mientras carga","90017":"No hay ninguna tarea en marcha","90019":"No hay tarea que cancelar","90020":"Parámetro no válido","90021":"No se admiten tareas mientras está en el cargador","90022":"Error de mapa","90023":"Identificadores de nodo o tramo repetidos","90024":"Identificadores de nodo o tramo incorrectos","90025":"La tarea en curso no admite esta acción","90026":"El modo actual no admite este control","90027":"La tarea ya está en pausa","90028":"Los datos JSON son incorrectos","90029":"La acción choca con el estado actual del robot","90030":"Error al actualizar la tarea","90031":"El elevador ya está arriba","90032":"No se puede reanudar: la tarea no está en pausa"};
@@ -613,11 +659,13 @@ function renderState(){
   if(pct!=null){const v=Math.max(0,Math.min(100,+pct));$("#batPct").textContent=Math.round(v)+"%";
     const arc=$("#batArc");arc.style.strokeDashoffset=314.16*(1-v/100);arc.style.stroke=v<20?"#f87171":v<40?"#fbbf24":"#34d399";
     $("#batSub").textContent=b.charging?"cargando":v<20?"batería baja":"disponible";}
+  {const hb=$("#hBat");if(pct!=null){const v=Math.max(0,Math.min(100,+pct));hb.textContent=Math.round(v)+"%";const f=$("#bFill");f.setAttribute("width",(17*v/100).toFixed(1));f.setAttribute("fill",v<20?"#f87171":v<40?"#fbbf24":"#34d399");}$("#hChg").hidden=!b.charging;}
   $("#batChg").textContent=b.charging==null?"—":b.charging?"Sí ⚡":"No";
   $("#batV").textContent=b.batteryVoltage?fmt(b.batteryVoltage,1)+" V":"—";
   $("#batH").textContent=b.batteryHealth?b.batteryHealth+" %":"—";
   $("#batR").textContent=b.reach?b.reach+" m":"—";
   // tarjetas
+  {const m=s.operatingMode,mb=$("#manBox");mb.hidden=!m||m==="AUTOMATIC";if(!mb.hidden)$("#manT").textContent=m==="MANUAL"?"El robot está en modo manual":`El robot está en modo ${MODE[m]||m}`;}
   tile("#tMode",s.operatingMode==="AUTOMATIC"?"ok":"info",esc(MODE[s.operatingMode]||s.operatingMode||"—"));
   tile("#tDrive",s.paused?"warn":s.driving?"info":"",s.paused?"⏸ En pausa":s.driving?"● En marcha":"Parado");
   const es=(s.safetyState||{}).eStop;const E=ESTOP[es]||[es||"—",""];tile("#tEstop",E[1],esc(E[0]));
@@ -634,7 +682,7 @@ function renderState(){
   // errores
   const errs=(s.errors||[]).map(e=>({...e,sev:/fatal/i.test(e.errorLevel)?"bad":"warn"})).concat((s.information||[]).map(i=>({errorType:i.infoType,errorDescription:i.infoDescription,errorLevel:i.infoLevel||"INFO",sev:"info"})));
   {const tipos=(s.errors||[]).map(e=>e.errorType);const prev=window._prevErrT||[];
-   if(tipos.includes("90026")&&!prev.includes("90026"))floatMsg("El robot no acepta la orden: está en modo manual",MANUAL_TXT,false);
+   if(tipos.includes("90026")&&(!prev.includes("90026")||Date.now()-(window._lastOrderT||0)<15000)&&!window._m26shown){window._m26shown=1;setTimeout(()=>window._m26shown=0,15000);floatMsg("El robot no acepta la orden: está en modo manual",MANUAL_TXT,false);}
    window._prevErrT=tipos;}
   {const ne=(s.errors||[]).length;if(ne>(window._prevErrN||0)&&$("#tabAdv").hidden){const b=$("#advN");b.textContent=ne;b.hidden=false;toast(`El robot avisa de un error: mira la pestaña «Avanzado» → Errores y avisos.`);}window._prevErrN=ne;}
   $("#errCount").textContent=(s.errors||[]).length;$("#errCount").className="tag "+((s.errors||[]).length?"bad":"ok");
@@ -701,6 +749,7 @@ function fitView(){const r=cv.getBoundingClientRect();const w=ROOM.x1-ROOM.x0,h=
 const W2S=(x,y)=>{const r=cv.getBoundingClientRect();return [r.width/2+(x-view.cx)*view.s,r.height/2-(y-view.cy)*view.s];};
 function resize(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.setTransform(d,0,0,d,0,0);if(!view)fitView();draw();}
 window.addEventListener("resize",resize);
+if(window.ResizeObserver)new ResizeObserver(()=>resize()).observe(document.querySelector(".mapwrap"));
 cv.addEventListener("wheel",e=>{e.preventDefault();const k=e.deltaY<0?1.15:1/1.15;view.s=Math.max(10,Math.min(400,view.s*k));draw();},{passive:false});
 cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,cx:view.cx,cy:view.cy};cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";follow=false;$("#bFollow").classList.remove("pri");});
 cv.addEventListener("pointermove",e=>{if(!drag)return;view.cx=drag.cx-(e.clientX-drag.x)/view.s;view.cy=drag.cy+(e.clientY-drag.y)/view.s;draw();});
@@ -917,8 +966,11 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("[data-tab]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);});
   ["tabMain","tabAdv"].forEach(id=>$("#"+id).hidden=id!==b.dataset.tab);
   if(b.dataset.tab==="tabAdv")$("#advN").hidden=true;
+  document.body.classList.toggle("pmain",b.dataset.tab==="tabMain");fitMain();dockMsgs();
   window.dispatchEvent(new Event("resize"));
 });
+function fitMain(){const m=document.querySelector("main");if(!m)return;const t=Math.round(m.getBoundingClientRect().top+scrollY);if(t!==fitMain.t){fitMain.t=t;document.documentElement.style.setProperty("--mt",t+"px");window.dispatchEvent(new Event("resize"));}}
+document.body.classList.add("pmain");fitMain();dockMsgs();window.addEventListener("resize",dockMsgs);setInterval(fitMain,700);window.addEventListener("load",fitMain);window.addEventListener("resize",fitMain);
 function resetData(){ALLT.clear();renderTopics();Object.assign(S,{lift:null,wheels:null,doneActs:new Set(),state:null,vis:null,conn:null,fs:null,last:0,pose:null,vel:null,trail:[],raw:{},count:{},order:null});prevState={};$("#mapEmpty").hidden=false;renderConn();renderRaw();}
 /* Modo «MQTT normal»: la página la sirve panel_t300.py, que se conecta al broker por TCP (1883) */
 let BRIDGE=null;
@@ -972,7 +1024,8 @@ function header(){return{headerId:headerId++,timestamp:new Date().toISOString(),
 
 /* Aviso flotante (por ejemplo, robot en modo manual) */
 let flotDone=null;
-function placeFlot(){const f=$("#flot"),c=document.querySelector(".mando2");if(f.hidden||!c)return;const r=c.getBoundingClientRect(),w=f.offsetWidth;
+function dockMsgs(){const onP=!$("#tabMain").hidden&&innerWidth>1100,a=$("#msgArea");[$("#toast"),$("#flot")].forEach(e=>{if(onP&&e.parentNode!==a)a.append(e);else if(!onP&&e.parentNode!==document.body)document.body.append(e);e.classList.toggle("dock",onP);});}
+function placeFlot(){if($("#flot").classList.contains("dock"))return;const f=$("#flot"),c=document.querySelector(".mando2");if(f.hidden||!c)return;const r=c.getBoundingClientRect(),w=f.offsetWidth;
   if(r.left-w-14>=8){f.classList.remove("below");f.style.left=(r.left-w-14)+"px";f.style.top=Math.max(8,r.top+8)+"px";}
   else{f.classList.add("below");f.style.left=Math.max(8,r.right-w)+"px";f.style.top=Math.max(8,r.top+8)+"px";}}
 function floatMsg(title,text,allowSend){if(flotDone)flotDone(false);return new Promise(res=>{
@@ -983,16 +1036,17 @@ $("#flGo").onclick=()=>flotDone&&flotDone(true);
 document.addEventListener("mousedown",e=>{if(flotDone&&!$("#flot").contains(e.target))setTimeout(()=>flotDone&&flotDone(false),0);},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&flotDone)flotDone(false);});
 window.addEventListener("resize",placeFlot);window.addEventListener("scroll",placeFlot,true);
-const MANUAL_TXT="Está en modo manual (en el cargador, manejado desde su pantalla o sin la pantalla VDA5050 delante). Ponlo en Automático y vuelve a enviar la orden.";
+const MANUAL_TXT="El robot indica que no está en automático (en el cargador, manejado desde su pantalla o sin la pantalla VDA5050 delante). Si ya está listo y quieres probar igualmente, pulsa «Enviar igualmente».";
 const MAPA_TXT=()=>`El robot está usando el mapa ${(S.pose||{}).mapId}, pero este panel es para ${MAPA.id}. Los puntos no coinciden: carga ${MAPA.id.split("#").pop()} en la pantalla del robot antes de enviar.`;
-async function checkManual(){const mid=(S.pose||{}).mapId;if(!demo&&mid&&mid!==MAPA.id&&!await floatMsg("El robot tiene cargado otro mapa",MAPA_TXT(),true))return false;
-  const m=(S.state||{}).operatingMode;if(m!=="MANUAL"||demo)return true;
-  return await floatMsg("El robot está en modo manual",MANUAL_TXT,true);}
+async function checkManual(){const m=(S.state||{}).operatingMode;
+  if(!demo&&m&&m!=="AUTOMATIC"){const mb=$("#manBox");if(mb.parentNode&&!mb.closest("[hidden]:not(#manBox)")){mb.hidden=false;$("#manD").textContent=MANUAL_TXT;}if(!await floatMsg(m==="MANUAL"?"El robot está en modo manual":`El robot está en modo ${MODE[m]||m}`,MANUAL_TXT,true))return false;}
+  const mid=(S.pose||{}).mapId;if(!demo&&mid&&mid!==MAPA.id&&!await floatMsg("El robot tiene cargado otro mapa",MAPA_TXT(),true))return false;
+  return true;}
 function confirmSend(title,text,msg){return new Promise(res=>{$("#mTitle").textContent=title;$("#mText").textContent=text;$("#mJson").innerHTML=jsonHTML(msg);$("#modal").hidden=false;const done=v=>{$("#modal").hidden=true;$("#mYes").onclick=$("#mNo").onclick=null;res(v);};$("#mYes").onclick=()=>done(true);$("#mNo").onclick=()=>done(false);});}
 function publish(name,msg){
   const t=topic(name);
   if(demo){mine.add(msg.orderId||"");(msg.actions||[]).forEach(a=>mine.add(a.actionId));recordCmd(name,msg);demo.receive(name,msg);}
-  else if(client&&client.connected){client.publish(t,JSON.stringify(msg),{qos:1});}
+  else if(client&&client.connected){client.publish(t,JSON.stringify(msg),{qos:1});if(name==="order"){window._lastOrderT=Date.now();window._m26shown=0;}}
   else{toast("No hay conexión con el broker.");return false;}
   mine.add(msg.orderId||"");(msg.actions||[]).forEach(a=>mine.add(a.actionId));
   S.raw[name]=msg;S.count[name]=(S.count[name]||0)+1;renderRaw();log(`Enviado a ${t}`,"c");return true;
