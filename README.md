@@ -1,17 +1,17 @@
 # Panel T300 · VDA5050
 
-Aplicación para **ver y controlar el robot Pudu T300** del aula usando el protocolo **VDA5050** sobre **MQTT**.
+Interfaz para **ver y controlar el robot Pudu T300** del aula usando el protocolo **VDA5050** sobre **MQTT**.
 
 ![Panel T300](captura_panel.jpg)
 
 ## Qué hace
 
 - Muestra en tiempo real el **mapa del aula** con la posición del robot, su rastro y la ruta de la tarea.
-- **Batería**, modo, movimiento, localización, elevador, ruedas, tarea actual, errores (traducidos al español) y acciones.
-- **Mando** (bloqueado por defecto): ir a un punto, misiones de varios puntos, pausar, reanudar, cancelar, subir/bajar elevador, bloquear ruedas.
+- **Batería**, modo (automático o manual) y movimiento del robot. Avisos si el robot está en manual o tiene cargado otro mapa.
+- **Dar órdenes al robot** en dos pasos (elegir destino y enviar, siempre con confirmación), pausar, reanudar y cancelar; en «Más opciones», elevador, ruedas y formato de la orden.
+- **Misiones** y **ruta del mapa** punto a punto (des_01 → des_02 → des_03 → des_04 → ini_01), con el mapa del equipo **MapaEquipo04**.
 - Lista de **todas las órdenes que recibe el robot**, de este panel o de otros ordenadores, con su resultado.
-- **Estadísticas** de la sesión y exportación a CSV.
-- **Modo demo** con un robot simulado para practicar sin robot ni broker.
+- Pestaña **Avanzado**: estadísticas de la sesión (con exportación a CSV), tarea actual, errores traducidos al español, acciones y registro.
 
 ## Cómo funciona
 
@@ -19,7 +19,7 @@ Aplicación para **ver y controlar el robot Pudu T300** del aula usando el proto
 Navegador (localhost:8050) ⇄ panel_t300.py (puente, paho-mqtt) ⇄ Broker MQTT 10.10.70.180:1883 ⇄ Robot T300
 ```
 
-Un navegador no puede usar MQTT por TCP directamente, así que `panel_t300.py` hace de puente entre el broker y la página.
+Un navegador no puede usar MQTT por TCP directamente, así que `panel_t300.py` hace de puente entre el broker y la interfaz.
 
 ## Archivos
 
@@ -40,10 +40,10 @@ Un navegador no puede usar MQTT por TCP directamente, así que `panel_t300.py` h
 
 ## Puesta en marcha
 
-1. En el robot, abrir la pantalla **VDA5050** y dejarla delante.
+1. En el robot, cargar el mapa **MapaEquipo04** y dejar delante la pantalla **VDA5050**.
 2. Doble clic en **`Abrir Panel T300 sin ADB.bat`** (no cerrar la ventana negra).
 3. Comprobar arriba **Broker: conectado** y **Robot: en línea**.
-4. Para mandar órdenes, activar el interruptor del **Mando**.
+4. Para mandar órdenes: en **Dar órdenes al robot**, elegir el destino y pulsar **Enviar ➜**.
 
 Para usar otro broker: botón **Conexión** del panel, o editar la IP en el `.bat`.
 
@@ -54,4 +54,5 @@ Los detalles del formato de las órdenes, las acciones y los errores 900xx está
 
 ---
 
-Proyecto de clase. Desarrollado con ayuda de IA (Claude, de Anthropic).
+Irene Sara Soto Santos · Grupo 4 · IES La Misericordia · Curso de especialización en Robótica Colaborativa.
+Desarrollado con ayuda de IA (Claude, de Anthropic).
